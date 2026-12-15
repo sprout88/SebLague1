@@ -1,35 +1,5 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-[RequireComponent (typeof (PlayerController))]
-public class Player: MonoBehaviour
+public class Gun: MonoBehaviour
 {
-    public float moveSpeed = 5;
-
-    Camera viewCamera;
-
-    PlayerController controller;
-    InputAction moveAction;
-
-    void Start () {
-        controller = GetComponent<PlayerController>();
-        moveAction = InputSystem.actions.FindAction("Move");
-        viewCamera = Camera.main;
-    }
-    void Update(){
-        Vector2 input = moveAction.ReadValue<Vector2>();
-        Vector3 moveInput = new Vector3(input.x, 0, input.y);
-        Vector3 moveVelocity = moveInput.normalized * moveSpeed;
-        controller.Move(moveVelocity);
-
-        Ray ray = viewCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
-        Plane groundPlane = new Plane(Vector3.up, Vector3.zero);
-
-        float rayDistance;
-        if(groundPlane.Raycast(ray, out rayDistance)) {
-            Vector3 point = ray.GetPoint(rayDistance);
-            // Debug.DrawLine(ray.origin,point,Color.red);
-            controller.LookAt(point);
-        }
-    }
 }
