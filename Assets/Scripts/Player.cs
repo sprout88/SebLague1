@@ -5,6 +5,9 @@ using UnityEngine.InputSystem;
 public class Player: MonoBehaviour
 {
     public float moveSpeed = 5;
+
+    Camera viewCamera;
+
     PlayerController controller;
     InputAction moveAction;
 
@@ -17,5 +20,14 @@ public class Player: MonoBehaviour
         Vector3 moveInput = new Vector3(input.x, 0, input.y);
         Vector3 moveVelocity = moveInput.normalized * moveSpeed;
         controller.Move(moveVelocity);
+
+        Ray ray = viewCamera.ScreenPointToRay(Input.movePosition);
+        Plane groundPlane = new Plane(Vector3.up, Vector3.zero);
+
+        float rayDistance;
+        if(groundPlane.Raycast(ray, out rayDistance)) {
+            Vector3 point = ray.GetPoint(rayDistance);
+            Debug.DrawLine(ray.origin,point,Color.red);
+        }
     }
 }
