@@ -14,6 +14,7 @@ public class Player: MonoBehaviour
     void Start () {
         controller = GetComponent<PlayerController>();
         moveAction = InputSystem.actions.FindAction("Move");
+        viewCamera = Camera.main;
     }
     void Update(){
         Vector2 input = moveAction.ReadValue<Vector2>();
@@ -21,7 +22,7 @@ public class Player: MonoBehaviour
         Vector3 moveVelocity = moveInput.normalized * moveSpeed;
         controller.Move(moveVelocity);
 
-        Ray ray = viewCamera.ScreenPointToRay(Input.movePosition);
+        Ray ray = viewCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
         Plane groundPlane = new Plane(Vector3.up, Vector3.zero);
 
         float rayDistance;
