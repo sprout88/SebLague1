@@ -597,7 +597,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 485505790850246519f84c31daefca98, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunController
-  weaponHold: {fileID: 0}
+  weaponHold: {fileID: 71704875}
 --- !u!1 &591696494
 GameObject:
   m_ObjectHideFlags: 0
