@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [RequireComponent (typeof (Rigidbody))]
-public class Player: MonoBehaviour
+public class PlayerController: MonoBehaviour
 {
     Vector3 velocity;
     Rigidbody myRigidbody;
