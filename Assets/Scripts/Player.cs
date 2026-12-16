@@ -28,10 +28,10 @@ public class Player : MonoBehaviour {
 
         // Look input
         Ray ray = viewCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
-        Plane groundPlane = new Plane(Vector3.up, Vector3.zero);
+        Plane aimPlane = new Plane(Vector3.up, Vector3.up * gunController.GunHeight);
 
         float rayDistance;
-        if(groundPlane.Raycast(ray, out rayDistance)) {
+        if(aimPlane.Raycast(ray, out rayDistance)) {
             Vector3 point = ray.GetPoint(rayDistance);
             // Debug.DrawLine(ray.origin,point,Color.red);
             controller.LookAt(point);
