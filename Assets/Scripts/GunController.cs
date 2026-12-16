@@ -1,9 +1,9 @@
 using UnityEngine;
 
-public class GunController: MonoBehaviour
-{   
-    public Transform weaponHold;
-    public Gun startingGun;
+public class GunController : MonoBehaviour {
+    [SerializeField] Transform weaponHold;
+    [SerializeField] Gun startingGun;
+
     Gun equippedGun;
 
     void Start() {
