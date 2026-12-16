@@ -6,6 +6,8 @@ public class GunController : MonoBehaviour {
 
     Gun equippedGun;
 
+    public float GunHeight => weaponHold.position.y;
+
     void Start() {
         if (startingGun != null){
             EquipGun(startingGun);
