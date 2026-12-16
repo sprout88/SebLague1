@@ -1,11 +1,10 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[RequireComponent (typeof (PlayerController))]
-[RequireComponent (typeof (GunController))]
-public class Player: MonoBehaviour
-{
-    public float moveSpeed = 5;
+[RequireComponent(typeof(PlayerController))]
+[RequireComponent(typeof(GunController))]
+public class Player : MonoBehaviour {
+    [SerializeField] float moveSpeed = 5;
 
     Camera viewCamera;
 
