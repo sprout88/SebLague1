@@ -291,6 +291,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gun
   muzzle: {fileID: 5167031276332363810}
-  projectile: {fileID: 0}
+  projectile: {fileID: 2037054287293823081, guid: 7a0c5538bcd344d59b39edf129a1ed8f, type: 3}
   msBetweenShots: 100
   muzzleVelocity: 35
