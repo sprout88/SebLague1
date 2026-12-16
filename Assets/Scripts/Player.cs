@@ -13,13 +13,14 @@ public class Player : MonoBehaviour {
 
     InputAction moveAction;
 
-    void Start () {
+    void Start() {
         controller = GetComponent<PlayerController>();
         gunController = GetComponent<GunController>();
         moveAction = InputSystem.actions.FindAction("Move");
         viewCamera = Camera.main;
     }
-    void Update(){
+
+    void Update() {
         // Movement input
         Vector2 input = moveAction.ReadValue<Vector2>();
         Vector3 moveInput = new Vector3(input.x, 0, input.y);
@@ -30,17 +31,14 @@ public class Player : MonoBehaviour {
         Ray ray = viewCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
         Plane aimPlane = new Plane(Vector3.up, Vector3.up * gunController.GunHeight);
 
-        float rayDistance;
-        if(aimPlane.Raycast(ray, out rayDistance)) {
+        if (aimPlane.Raycast(ray, out float rayDistance)) {
             Vector3 point = ray.GetPoint(rayDistance);
-            // Debug.DrawLine(ray.origin,point,Color.red);
             controller.LookAt(point);
         }
 
         // Weapon input
-        if(Mouse.current.leftButton.isPressed){
+        if (Mouse.current.leftButton.isPressed) {
             gunController.Shoot();
         }
-
     }
 }
