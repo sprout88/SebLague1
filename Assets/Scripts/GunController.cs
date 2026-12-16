@@ -9,20 +9,20 @@ public class GunController : MonoBehaviour {
     public float GunHeight => weaponHold.position.y;
 
     void Start() {
-        if (startingGun != null){
+        if (startingGun != null) {
             EquipGun(startingGun);
         }
     }
 
-    public void EquipGun(Gun gunToEquip){
-        if (equippedGun != null){
+    public void EquipGun(Gun gunToEquip) {
+        if (equippedGun != null) {
             Destroy(equippedGun.gameObject);
         }
         equippedGun = Instantiate(gunToEquip, weaponHold.position, weaponHold.rotation, weaponHold);
     }
 
-    public void Shoot(){
-        if(equippedGun != null){
+    public void Shoot() {
+        if (equippedGun != null) {
             equippedGun.Shoot();
         }
     }
