@@ -23,7 +23,7 @@ public class Player : MonoBehaviour {
         // Movement input
         Vector2 input = moveAction.ReadValue<Vector2>();
         Vector3 moveInput = new Vector3(input.x, 0, input.y);
-        Vector3 moveVelocity = moveInput.normalized * moveSpeed;
+        Vector3 moveVelocity = Vector3.ClampMagnitude(moveInput, 1) * moveSpeed;
         controller.Move(moveVelocity);
 
         // Look input
