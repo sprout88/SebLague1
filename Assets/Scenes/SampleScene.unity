@@ -795,7 +795,7 @@ GameObject:
   - component: {fileID: 1109146596}
   - component: {fileID: 1109146601}
   - component: {fileID: 1109146602}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Enemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
