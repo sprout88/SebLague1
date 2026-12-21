@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 [RequireComponent (typeof (UnityEngine.AI.NavMeshAgent))]
 public class Enemy : MonoBehaviour {
@@ -8,9 +9,18 @@ public class Enemy : MonoBehaviour {
     void Start() {
         pathfinder = GetComponent<UnityEngine.AI.NavMeshAgent>();
         target = GameObject.FindGameObjectWithTag("Player").transform;
+        StartCoroutine(UpdatePath());
     }
 
     void Update() {
-        pathfinder.SetDestination(target.position);
+    }
+
+    IEnumerator UpdatePath() {
+        float refreshRate = 1;
+        while (target != null){
+            Vector3 targetPosition = new Vector3(target.position.x,0,target.position.z);
+            pathfinder.SetDestination(target.position);
+            yield return new WaitForSeconds(refreshRate);
+        }
     }
 }
