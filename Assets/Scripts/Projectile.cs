@@ -18,7 +18,8 @@ public class Projectile : MonoBehaviour {
     void CheckCollisions(float moveDistance){
         Ray ray = new Ray(transform.position, transform.forward);
         RaycastHit hit;
-        
+        // Debug.DrawRay(transform.position, transform.forward * moveDistance, Color.red);
+
         if(Physics.Raycast(ray, out hit, moveDistance, collisionMask, QueryTriggerInteraction.Collide)) {
             OnHitObject(hit);
         }
