@@ -23,7 +23,7 @@ public class LivingEntity : MonoBehaviour, IDamageable {
     protected void Die(){
         dead = true;
 
-        // Todo: invoke?
+        // Todo: Use optional chaining
         if (OnDeath != null){
             OnDeath();
         }
