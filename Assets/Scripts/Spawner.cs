@@ -12,6 +12,7 @@ public class Spawner : MonoBehaviour {
     int currentWaveNumber;
 
     int enemiesRemainingToSpawn;
+    int enemiesRemainingAlive;
     float nextSpawnTime;
 
 
@@ -42,15 +43,24 @@ public class Spawner : MonoBehaviour {
     
 
     void OnEnemyDeath() {
-        print("Enemy died");
+        // print("Enemy died");
+        enemiesRemainingAlive --;
+        if (enemiesRemainingAlive == 0) {
+            NextWave();
+        }
     }
 
     // TODO: count from 0 (waveIndex) and return early when waveIndex >= waves.Length,
     //       otherwise calling this after the last wave throws IndexOutOfRangeException
     void NextWave(){
         currentWaveNumber ++;
-        currentWave = waves[currentWaveNumber - 1];
-        enemiesRemainingToSpawn = currentWave.enemyCount;
+        print("Wave: " + currentWaveNumber);
+        if (currentWaveNumber - 1 < waves.Length){
+            currentWave = waves [currentWaveNumber - 1];
+
+            enemiesRemainingToSpawn = currentWave.enemyCount;
+            enemiesRemainingAlive = enemiesRemainingToSpawn;
+        }
     }
 
 
