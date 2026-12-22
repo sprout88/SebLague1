@@ -9,7 +9,7 @@ public class Enemy : LivingEntity {
     public enum State {Idle, Chasing, Attacking};
     State currentState;
 
-    float attackDistanceThreshold = 1.5f;
+    float attackDistanceThreshold = 0.5f;
     float timeBetweenAttacks = 1;
     float nextAttackTime;
     float myCollisionRadius;
@@ -31,9 +31,9 @@ public class Enemy : LivingEntity {
     void Update() {
         if(Time.time > nextAttackTime){
             float sqrDstToTarget = (target.position - transform.position).sqrMagnitude;
-            if (sqrDstToTarget < Mathf.Pow(attackDistanceThreshold,2)){
+            if (sqrDstToTarget < Mathf.Pow(attackDistanceThreshold + myCollisionRadius + targetCollisionRadius, 2)){
                 nextAttackTime = Time.time + timeBetweenAttacks;
-                // StartCoroutine(Attack());
+                StartCoroutine(Attack());
             }
         }
 
@@ -45,7 +45,8 @@ public class Enemy : LivingEntity {
         pathfinder.enabled = false;
 
         Vector3 originalPosition = transform.position;
-        Vector3 attackPosition = target.position;
+        Vector3 dirToTarget = (target.position - transform.position).normalized;
+        Vector3 attackPosition = target.position - dirToTarget * (myCollisionRadius);
 
         float attackSpeed = 3;
         float percent = 0;
@@ -67,7 +68,7 @@ public class Enemy : LivingEntity {
         while (target != null){
             if (currentState == State.Chasing){
                 Vector3 dirToTarget = (target.position - transform.position).normalized;
-                Vector3 targetPosition = target.position - dirToTarget * (myCollisionRadius + targetCollisionRadius);
+                Vector3 targetPosition = target.position - dirToTarget * (myCollisionRadius + targetCollisionRadius + attackDistanceThreshold/2);
                 if(!dead){
                     pathfinder.SetDestination(targetPosition);
                 }
