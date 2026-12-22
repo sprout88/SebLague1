@@ -5,6 +5,9 @@ using System.Collections;
 public class Enemy : LivingEntity {
     UnityEngine.AI.NavMeshAgent pathfinder;
     Transform target;
+    Material skinMaterial;
+
+    Color originalColor;
 
     public enum State {Idle, Chasing, Attacking};
     State currentState;
@@ -18,6 +21,9 @@ public class Enemy : LivingEntity {
     protected override void Start() {
         base.Start();
         pathfinder = GetComponent<UnityEngine.AI.NavMeshAgent>();
+
+        skinMaterial = GetComponent<Renderer> ().material;
+        originalColor = skinMaterial.color;
 
         currentState = State.Chasing;
         target = GameObject.FindGameObjectWithTag("Player").transform;
@@ -50,6 +56,9 @@ public class Enemy : LivingEntity {
 
         float attackSpeed = 3;
         float percent = 0;
+
+        skinMaterial.color = Color.red;
+
         while (percent <= 1){
 
             percent += Time.deltaTime * attackSpeed;
@@ -58,7 +67,7 @@ public class Enemy : LivingEntity {
 
             yield return null;
         }
-
+        skinMaterial.color = originalColor;
         currentState = State.Chasing;
         pathfinder.enabled = true;
     }
