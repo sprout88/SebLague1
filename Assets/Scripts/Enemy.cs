@@ -2,11 +2,12 @@ using UnityEngine;
 using System.Collections;
 
 [RequireComponent (typeof (UnityEngine.AI.NavMeshAgent))]
-public class Enemy : MonoBehaviour {
+public class Enemy : LivingEntity {
     UnityEngine.AI.NavMeshAgent pathfinder;
     Transform target;
 
-    void Start() {
+    public override void Start() {
+        base.Start();
         pathfinder = GetComponent<UnityEngine.AI.NavMeshAgent>();
         target = GameObject.FindGameObjectWithTag("Player").transform;
         StartCoroutine(UpdatePath());

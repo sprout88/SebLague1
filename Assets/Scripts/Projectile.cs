@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class Projectile : MonoBehaviour {
     float speed = 10;
+    float damage = 1;
 
     public LayerMask collisionMask;
 
@@ -25,7 +26,11 @@ public class Projectile : MonoBehaviour {
         }
 
         void OnHitObject(RaycastHit hit){
-            print(hit.collider.gameObject.name);
+            // print(hit.collider.gameObject.name);
+            IDamageable damageableObject = hit.collider.GetComponent<IDamageable>();
+            if(damageableObject != null){
+                damageableObject.TakeHit(damage, hit);
+            }
             GameObject.Destroy(gameObject);
         }
     }

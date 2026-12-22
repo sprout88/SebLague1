@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(PlayerController))]
 [RequireComponent(typeof(GunController))]
-public class Player : MonoBehaviour {
+public class Player : LivingEntity {
     [SerializeField] float moveSpeed = 5;
 
     Camera viewCamera;
@@ -13,7 +13,8 @@ public class Player : MonoBehaviour {
 
     InputAction moveAction;
 
-    void Start() {
+    public override void Start() {
+        base.Start();
         controller = GetComponent<PlayerController>();
         gunController = GetComponent<GunController>();
         moveAction = InputSystem.actions.FindAction("Move");
