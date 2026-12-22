@@ -6,7 +6,7 @@ public class Enemy : LivingEntity {
     UnityEngine.AI.NavMeshAgent pathfinder;
     Transform target;
 
-    public override void Start() {
+    protected override void Start() {
         base.Start();
         pathfinder = GetComponent<UnityEngine.AI.NavMeshAgent>();
         target = GameObject.FindGameObjectWithTag("Player").transform;
