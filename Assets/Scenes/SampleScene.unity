@@ -562,7 +562,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e602b2536f4640a394bba2058860f74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
-  startingHealth: 0
+  startingHealth: 10
   moveSpeed: 5
 --- !u!114 &421491923
 MonoBehaviour:
