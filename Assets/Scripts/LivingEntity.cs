@@ -22,6 +22,8 @@ public class LivingEntity : MonoBehaviour, IDamageable {
 
     protected void Die(){
         dead = true;
+
+        // Todo: invoke?
         if (OnDeath != null){
             OnDeath();
         }
