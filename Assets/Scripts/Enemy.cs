@@ -20,7 +20,9 @@ public class Enemy : LivingEntity {
         float refreshRate = 1;
         while (target != null){
             Vector3 targetPosition = new Vector3(target.position.x,0,target.position.z);
-            pathfinder.SetDestination(target.position);
+            if(!dead){
+                pathfinder.SetDestination(target.position);
+            }
             yield return new WaitForSeconds(refreshRate);
         }
     }
